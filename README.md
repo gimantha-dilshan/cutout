@@ -1,4 +1,4 @@
-<h1 align="center">Cutout</h1>
+<h1 align="center"><img src="docs/logo.svg" alt="" width="36" height="36" align="absmiddle"> Cutout</h1>
 
 <p align="center">
   Remove image backgrounds in your browser and save a transparent PNG.<br>

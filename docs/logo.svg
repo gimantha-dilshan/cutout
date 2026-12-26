@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36">
+  <style>
+    .outline { stroke: #20201e }
+    @media (prefers-color-scheme: dark) { .outline { stroke: #faf9f6 } }
+  </style>
+  <rect x="2" y="9" width="24" height="24" rx="6" fill="#ffce39"/>
+  <rect class="outline" x="10" y="3" width="24" height="24" rx="6" fill="none"
+        stroke-width="2.6" stroke-dasharray="4 4" stroke-linecap="round"/>
+</svg>
