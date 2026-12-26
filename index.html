@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cutout · Background remover</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect x='2' y='9' width='24' height='24' rx='6' fill='%23ffce39'/%3E%3Crect x='10' y='3' width='24' height='24' rx='6' fill='none' stroke='black' stroke-width='3' stroke-dasharray='4 4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/font.css">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect x="2" y="9" width="24" height="24" rx="6" fill="#ffce39" stroke="none"/><rect x="10" y="3" width="24" height="24" rx="6" stroke-width="2.6" stroke-dasharray="4 4"/></svg>Cutout</div>
+  <button id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 5 2.3c-1.6 1.1-2 1.3-2 2.7m0 3v.1"/></svg>How it works</button>
+  <button id="theme" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a7.6 7.6 0 0 0 10 10Z"/></svg></button>
+</header>
+<main>
+  <h1>Background <span>remover<svg viewBox="0 0 44 43" aria-hidden="true"><path d="M6 20 12 3M18 26 35 11M25 38 41 35"/></svg></span></h1>
+  <p class="sub">Remove image backgrounds in seconds, right in your browser.</p>
+  <section>
+    <div id="preview">
+      <img id="after" src="/dog.webp" alt="Golden retriever in sunglasses with background removed">
+      <img id="before" src="/dog.webp" alt="">
+      <div id="divider"><b><svg viewBox="0 0 24 24"><path d="m8 8-4 4 4 4m8-8 4 4-4 4"/></svg></b></div>
+      <span class="label">Before</span><span class="label right">After</span>
+      <input type="range" id="compare" value="48" aria-label="Compare original and removed background">
+    </div>
+    <div class="tools">
+      <div class="box">
+        <div id="upload">
+          <div class="quality" role="group" aria-label="Removal quality">
+            <label><input type="radio" name="quality" value="1024" checked><span>High quality</span></label>
+            <label><input type="radio" name="quality" value="320"><span>Fast</span></label>
+          </div>
+          <svg class="photo" viewBox="0 0 96 78" aria-hidden="true">
+            <g transform="rotate(-13 42 40)"><rect x="13" y="12" width="56" height="52" rx="9" fill="#ffda65"/></g>
+            <g transform="rotate(8 56 43)"><rect x="26" y="14" width="58" height="54" rx="9" fill="var(--panel)"/><circle cx="43" cy="30" r="5" fill="#ffda65"/><path d="m27 56 14-13q3-3 6 0l6 5 10-12q3-3 6 0l15 15"/></g>
+            <path d="M84 2v14m-7-7h14M5 59v10m-5-5h10"/>
+          </svg>
+          <button class="ts-button" id="pick"><svg viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Upload image</button>
+          <p>or drop an image here</p>
+          <small>JPG, PNG, WebP <span>·</span> Paste with <kbd>Ctrl</kbd> <kbd>V</kbd></small>
+        </div>
+        <div id="busy" hidden><div class="spinner"></div><p role="status" id="status"></p><button id="cancel">Cancel</button></div>
+        <div id="result" hidden>
+          <h2>Background removed</h2>
+          <p id="info"></p>
+          <a class="ts-button" id="download"><svg viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download PNG</a>
+          <button id="reset">Choose another image</button>
+        </div>
+      </div>
+      <div id="error" role="alert"></div>
+      <div class="samples">Try a sample
+        <button><img src="/portrait.webp" alt="Portrait"></button>
+        <button><img src="/shoe.webp" alt="Sneaker"></button>
+        <button><img src="/plant.webp" alt="Plant"></button>
+        <button><img src="/dog.webp" alt="Dog"></button>
+      </div>
+    </div>
+  </section>
+  <p class="privacy"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5Z M8.5 12l2.5 2.5 5-5"/></svg>Your images stay on your device.</p>
+  <input type="file" id="file" accept="image/*" hidden>
+</main>
+<dialog aria-labelledby="guide"><h2 id="guide">How it works</h2>
+<p>Choose a photo, drag it here, or paste it from your clipboard. A clear subject works best.</p>
+<p>High quality uses a 44 MB model for fine detail. Fast uses a 5 MB model for lower memory use. Both run locally with an 11 MB browser runtime.</p>
+<p>Drag the divider to compare. Download the transparent PNG when you're ready. Large images are reduced to 16 megapixels or 8192 pixels per side.</p>
+<form method="dialog"><button class="ts-button">Got it</button></form></dialog>
+<script type="module" src="/main.js"></script>
+</body>
+</html>
